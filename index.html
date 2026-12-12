@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل وحدات التركيز - Amer Karim</title>
+<style>
+:root{--bg:#091120;--card:#131e30;--line:#233247;--ink:#e9eff8;--dim:#94a5be;--acc:#f472b6;--good:#34d399;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+header{padding:28px 18px 8px;text-align:center}
+h1{margin:0 0 6px;font-size:1.45rem}
+.sub{color:var(--dim);font-size:.92rem;margin:0}
+main{max-width:940px;margin:0 auto;padding:14px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.05rem;color:var(--acc)}
+label{display:block;font-size:.9rem;color:var(--dim);margin:10px 0 4px}
+input[type=number]{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:#0d1726;color:var(--ink);font-size:1rem}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1 1 170px}
+button{background:var(--acc);color:#2a0016;border:0;border-radius:10px;padding:11px 18px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:12px}
+button:hover{filter:brightness(1.08)}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.95rem}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600;font-size:.85rem}
+td.v{font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.err{color:var(--bad);font-size:.9rem;min-height:1.2em;margin-top:8px}
+footer{text-align:center;color:var(--dim);font-size:.82rem;padding:8px 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>تحويل وحدات التركيز</h1>
+  <p class="sub">المولارية، المولالية، الكسر المولي، النسبة الكتلية، وجزء في المليون</p>
+</header>
+<main>
+  <div class="card">
+    <h2>من النسبة الكتلية</h2>
+    <div class="row">
+      <div><label for="pct">النسبة الكتلية للمذاب (بالمئة)</label><input type="number" id="pct" value="10" step="0.1" min="0.1"></div>
+      <div><label for="rho">كثافة المحلول (جم/مل)</label><input type="number" id="rho" value="1.05" step="0.01" min="0.01"></div>
+      <div><label for="mm">الكتلة المولية للمذاب (جم/مول)</label><input type="number" id="mm" value="36.46" step="0.01" min="0.01"></div>
+    </div>
+    <button id="go">احسب</button>
+    <div class="err" id="err"></div>
+    <table>
+      <tr><th>البند</th><th>القيمة</th></tr>
+      <tr><td>المولارية</td><td class="v"><span class="ltr" id="a-mol">-</span></td></tr>
+      <tr><td>المولالية</td><td class="v"><span class="ltr" id="a-mola">-</span></td></tr>
+      <tr><td>الكسر المولي للمذاب</td><td class="v"><span class="ltr" id="a-x">-</span></td></tr>
+      <tr><td>الجرامات في اللتر</td><td class="v"><span class="ltr" id="a-gl">-</span></td></tr>
+      <tr><td>جزء في المليون</td><td class="v"><span class="ltr" id="a-ppm">-</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>من التركيز المولاري</h2>
+    <div class="row">
+      <div><label for="m2">التركيز المولاري</label><input type="number" id="m2" value="2.8799" step="0.01" min="0.01"></div>
+      <div><label for="rho2">كثافة المحلول (جم/مل)</label><input type="number" id="rho2" value="1.05" step="0.01" min="0.01"></div>
+      <div><label for="mm2">الكتلة المولية للمذاب (جم/مول)</label><input type="number" id="mm2" value="36.46" step="0.01" min="0.01"></div>
+    </div>
+    <table>
+      <tr><th>البند</th><th>القيمة</th></tr>
+      <tr><td>النسبة الكتلية</td><td class="v"><span class="ltr" id="b-pct">-</span></td></tr>
+      <tr><td>الجرامات في اللتر</td><td class="v"><span class="ltr" id="b-gl">-</span></td></tr>
+      <tr><td>المولالية</td><td class="v"><span class="ltr" id="b-mola">-</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>التخفيف</h2>
+    <div class="row">
+      <div><label for="c1">تركيز المحلول الأصلي</label><input type="number" id="c1" value="2" step="0.1" min="0.01"></div>
+      <div><label for="v1">حجمه (مل)</label><input type="number" id="v1" value="25" step="1" min="0.1"></div>
+      <div><label for="c2">التركيز المطلوب</label><input type="number" id="c2" value="0.5" step="0.1" min="0.01"></div>
+    </div>
+    <table>
+      <tr><th>البند</th><th>القيمة</th></tr>
+      <tr><td>الحجم النهائي</td><td class="v"><span class="ltr" id="d-v">-</span></td></tr>
+      <tr><td>الماء المضاف</td><td class="v"><span class="ltr" id="d-w">-</span></td></tr>
+      <tr><td>مولات المذاب</td><td class="v"><span class="ltr" id="d-n">-</span></td></tr>
+    </table>
+  </div>
+</main>
+<footer>Amer Karim - أداة تعليمية للكيمياء.</footer>
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function fmt(n, d) { return Number(n).toFixed(d === undefined ? 3 : d); }
+
+  function run() {
+    $('err').textContent = '';
+
+    try {
+      var a = Concentration.fromMassPercent({
+        massPercent: Number($('pct').value),
+        densityGPerMl: Number($('rho').value),
+        molarMass: Number($('mm').value)
+      });
+      $('a-mol').textContent = fmt(a.molarity, 4) + ' مول/لتر';
+      $('a-mola').textContent = fmt(a.molality, 4) + ' مول/كجم';
+      $('a-x').textContent = fmt(a.moleFraction, 5);
+      $('a-gl').textContent = fmt(a.gramsPerLitre, 2) + ' جم/لتر';
+      $('a-ppm').textContent = fmt(a.ppm, 0) + ' ppm';
+    } catch (e) {
+      var ids = ['a-mol', 'a-mola', 'a-x', 'a-gl', 'a-ppm'];
+      for (var i = 0; i < ids.length; i++) $(ids[i]).textContent = '-';
+      $('err').textContent = e.message;
+    }
+
+    try {
+      var b = Concentration.fromMolarity({
+        molarity: Number($('m2').value),
+        densityGPerMl: Number($('rho2').value),
+        molarMass: Number($('mm2').value)
+      });
+      $('b-pct').textContent = fmt(b.massPercent, 3) + '%';
+      $('b-gl').textContent = fmt(b.gramsPerLitre, 2) + ' جم/لتر';
+      $('b-mola').textContent = fmt(b.molality, 4) + ' مول/كجم';
+    } catch (e2) {
+      $('b-pct').textContent = '-';
+      $('b-gl').textContent = '-';
+      $('b-mola').textContent = '-';
+      $('err').textContent = e2.message;
+    }
+
+    try {
+      var d = Concentration.dilution({
+        stockMolarity: Number($('c1').value),
+        stockVolumeMl: Number($('v1').value),
+        finalMolarity: Number($('c2').value)
+      });
+      $('d-v').textContent = fmt(d.finalVolumeMl, 1) + ' مل';
+      $('d-w').textContent = fmt(d.waterToAddMl, 1) + ' مل';
+      $('d-n').textContent = fmt(d.moles, 5) + ' مول';
+    } catch (e3) {
+      $('d-v').textContent = '-';
+      $('d-w').textContent = '-';
+      $('d-n').textContent = '-';
+      $('err').textContent = e3.message;
+    }
+  }
+
+  $('go').addEventListener('click', run);
+  var inputs = document.querySelectorAll('input[type=number]');
+  for (var k = 0; k < inputs.length; k++) inputs[k].addEventListener('change', run);
+  run();
+})();
+</script>
+</body>
+</html>

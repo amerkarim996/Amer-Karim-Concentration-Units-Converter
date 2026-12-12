@@ -1,0 +1,19 @@
+{
+  "name": "amer-karim-concentration-units-converter",
+  "version": "1.0.0",
+  "description": "One solution described five ways: molarity, molality, mole fraction, mass percent and ppm from the density and the molar mass, plus a dilution - an Arabic chemistry study tool",
+  "main": "lib.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "chemistry",
+    "solutions",
+    "concentration",
+    "molarity",
+    "arabic",
+    "thanawiya"
+  ],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
